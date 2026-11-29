@@ -1,4 +1,5 @@
-import { Bricolage_Grotesque, Geist, IBM_Plex_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, IBM_Plex_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 
 /** "Papel y tinta" display face: logo wordmark, headlines and section titles. */
 export const marketingDisplay = Bricolage_Grotesque({
@@ -9,10 +10,10 @@ export const marketingDisplay = Bricolage_Grotesque({
 });
 
 /** Text face for marketing copy. */
-export const marketingSans = Geist({
-  subsets: ['latin'],
+export const marketingSans = localFont({
+  src: '../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2',
   variable: '--font-marketing-sans',
-  weight: ['400', '500', '600', '700'],
+  weight: '100 900',
   display: 'swap',
 });
 

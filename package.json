@@ -53,6 +53,7 @@
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "framer-motion": "^12.38.0",
+    "geist": "^1.9.2",
     "jose": "^6.2.10",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.14.0",
