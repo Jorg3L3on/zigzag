@@ -1,25 +1,27 @@
-import { Bricolage_Grotesque, Geist, IBM_Plex_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 
-/** Display face aligned with the marketing "Papel y tinta" display (Bricolage Grotesque). */
-export const loginDisplay = Bricolage_Grotesque({
-  subsets: ['latin'],
+// Local fonts (npm packages): the production build must not download Google Fonts.
+
+export const loginDisplay = localFont({
+  src: '../../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2',
   variable: '--font-login-display',
-  weight: ['600', '700', '800'],
+  weight: '200 800',
   display: 'swap',
 });
 
-/** Body face aligned with the marketing text face (Geist). */
-export const loginSans = Geist({
-  subsets: ['latin'],
+export const loginSans = localFont({
+  src: '../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2',
   variable: '--font-login-sans',
-  weight: ['400', '500', '600', '700'],
+  weight: '100 900',
   display: 'swap',
 });
 
-/** Mono face for folio, micro-labels, and stamp mark. */
-export const loginMono = IBM_Plex_Mono({
-  subsets: ['latin'],
+export const loginMono = localFont({
+  src: [
+    { path: '../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2', weight: '600', style: 'normal' }
+  ],
   variable: '--font-login-mono',
-  weight: ['400', '500', '600'],
   display: 'swap',
 });
