@@ -1,15 +1,14 @@
-import { Bricolage_Grotesque, IBM_Plex_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
 
-/** "Papel y tinta" display face: logo wordmark, headlines and section titles. */
-export const marketingDisplay = Bricolage_Grotesque({
-  subsets: ['latin'],
+// Local fonts (npm packages): the production build must not download Google Fonts.
+
+export const marketingDisplay = localFont({
+  src: '../../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2',
   variable: '--font-marketing-display',
-  weight: ['400', '600', '700', '800'],
+  weight: '200 800',
   display: 'swap',
 });
 
-/** Text face for marketing copy. */
 export const marketingSans = localFont({
   src: '../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2',
   variable: '--font-marketing-sans',
@@ -17,11 +16,13 @@ export const marketingSans = localFont({
   display: 'swap',
 });
 
-/** Labels, folios and amounts (the receipt voice). */
-export const marketingMono = IBM_Plex_Mono({
-  subsets: ['latin'],
+export const marketingMono = localFont({
+  src: [
+    { path: '../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2', weight: '600', style: 'normal' }
+  ],
   variable: '--font-marketing-mono',
-  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
