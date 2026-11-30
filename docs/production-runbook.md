@@ -35,9 +35,8 @@ Slice work uses an initiative branch (`feat/<feature-slug>`) that merges into **
 1. Confirm `npm run lint`, `npm test -- --runInBand`, `npm run test:e2e`, and `npm run build` pass on `sandbox`.
 2. Jorge merges **`sandbox` → `main`** (migration SQL must be in `drizzle/` and the journal).
 3. Vercel production build runs **`migrate:deploy` automatically** (`scripts/vercel-build.mjs`) before `next build`. Ensure `DATABASE_URL` and `DIRECT_URL` are set in Vercel Production env.
-4. Optional: trigger **Actions → Production migrations** if you need to apply migrations without redeploying (requires GitHub secrets).
-5. Visit production `/api/health`, `/login`, and `/dashboard`.
-6. Run one CRUD smoke test for clients, services, and tickets. If branding is in scope, upload a company logo (requires public Blob + `BLOB_READ_WRITE_TOKEN`).
+4. Visit production `/api/health`, `/login`, and `/dashboard`.
+5. Run one CRUD smoke test for clients, services, and tickets. If branding is in scope, upload a company logo (requires public Blob + `BLOB_READ_WRITE_TOKEN`).
 
 ## Rollback
 

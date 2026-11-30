@@ -52,8 +52,7 @@ const checkDbTarget = ({ argv = process.argv, env = process.env } = {}) => {
     return { ok: true };
   }
 
-  // Vercel production builds and the "Production migrations" GitHub workflow
-  // are the two sanctioned ways to migrate a remote database.
+  // Vercel production builds are the sanctioned way to migrate a remote database.
   if (env.VERCEL === '1' || env.GITHUB_ACTIONS === 'true') {
     return { ok: true };
   }
@@ -67,8 +66,7 @@ const checkDbTarget = ({ argv = process.argv, env = process.env } = {}) => {
       `Refusing to run \`drizzle-kit ${command}\` against the remote database ${describeTarget(url)}.`,
       '',
       'That is production data. Production migrations run automatically in the Vercel',
-      'build when sandbox is merged into main (or via the "Production migrations"',
-      'GitHub workflow), not from a laptop.',
+      'build when sandbox is merged into main, not from a laptop.',
       '',
       'To migrate your local copy, pass its URL explicitly:',
       '  DATABASE_URL="$(grep ^DATABASE_URL= .env.local | cut -d= -f2-)" npm run db:migrate',
