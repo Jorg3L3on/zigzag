@@ -63,8 +63,6 @@ Production schema changes are applied automatically during **Vercel production b
 | Other Git branches / PRs | **Not built** on Vercel (`git.deploymentEnabled` in `vercel.json`) |
 | Local / CI | `npm run db:migrate` (dev DB) |
 
-**Manual fallback:** [`.github/workflows/migrate-production.yml`](../.github/workflows/migrate-production.yml) (`workflow_dispatch`). Add GitHub repository secrets `DATABASE_URL` and `DIRECT_URL` matching production Neon.
-
 ### Migration guards
 
 Production holds a real client's data, so two guards protect it:
