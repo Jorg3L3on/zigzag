@@ -58,6 +58,7 @@ import { formatClientAddressOneLine } from '@/lib/client-address';
 import { resolveResourceListState } from '@/lib/resource-list-state';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { DesktopSwitch } from '@/components/desktop-switch';
+import { usePublishClientCount } from '@/components/clients/client-count';
 import {
   LIST_PAGE_SIZE,
   ListCardMenu,
@@ -406,6 +407,8 @@ export function ClientList({ desktopActions }: ClientListProps = {}) {
         ]
       : []),
   ];
+
+  usePublishClientCount(loadingClients && clients.length === 0 ? null : clients.length);
 
   if (missingCompany) {
     return <SystemCompanyContextEmptyState resourceLabel="clientes" />;
