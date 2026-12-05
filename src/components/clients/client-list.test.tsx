@@ -276,7 +276,7 @@ describe('ClientList', () => {
     });
 
     it('a search with one match reads «1 resultado», never the total', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       arrange({ result: { success: true, data: manyClients(15) } });
       render(<ClientList />);
       await screen.findAllByText('Cliente 01');
@@ -287,7 +287,7 @@ describe('ClientList', () => {
     });
 
     it('a search with several matches reads «N resultados»', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       arrange({ result: { success: true, data: manyClients(15) } });
       render(<ClientList />);
       await screen.findAllByText('Cliente 01');
@@ -296,7 +296,7 @@ describe('ClientList', () => {
     });
 
     it('a search with no match shows the empty state, not a total', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       arrange({ result: { success: true, data: manyClients(3) } });
       render(<ClientList />);
       await screen.findAllByText('Cliente 01');
