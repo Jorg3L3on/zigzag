@@ -57,6 +57,8 @@ export const TripledDashboardShell = ({
 
 type TripledResourceCardProps = {
   title: string;
+  /** Beside the title, e.g. a count (ZIG-46). */
+  titleAdornment?: ReactNode;
   /** The one line under the title, every width (ZIG-I27-4). */
   description: string;
   icon?: ReactNode;
@@ -107,6 +109,7 @@ const DESKTOP_CARD_CLASSES = {
 
 export const TripledResourceCard = ({
   title,
+  titleAdornment,
   description,
   icon,
   action,
@@ -158,6 +161,7 @@ export const TripledResourceCard = ({
                   )}
                 >
                   {title}
+                  {titleAdornment}
                 </CardTitle>
                 <CardDescription
                   className={cn(
