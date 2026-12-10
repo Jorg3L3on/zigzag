@@ -102,7 +102,7 @@ The gate (`npm run check:idor-coverage`) now fails when an exported `'use server
 
 | Module | Exports | Status | Test file / evidence | Slice |
 | ------ | ------- | ------ | -------------------- | ----- |
-| `presupuestos.ts` | createPresupuestoWithLines, updatePresupuesto, getPresupuestoById, getPresupuestosList, getPresupuestosPaginated, cancelPresupuesto, convertPresupuestoToTicket, extendPresupuestoVigencia, duplicatePresupuesto | ✅ | `src/actions/presupuestos.test.ts`, `src/actions/presupuestos-paginated.db.test.ts` | ZIG-I36-14 |
+| `presupuestos.ts` | createPresupuestoWithLines, updatePresupuesto, getPresupuestoById, getPresupuestosList, getPresupuestosPaginated, getPresupuestosOpenSummary, cancelPresupuesto, convertPresupuestoToTicket, extendPresupuestoVigencia, duplicatePresupuesto | ✅ | `src/actions/presupuestos.test.ts`, `src/actions/presupuestos-paginated.db.test.ts` | ZIG-I36-14 |
 | `tickets.ts` (new actions) | createTicketWithLines, updateTicketLines, recordReceiptShared, duplicateTicket | ✅ | `src/actions/create-ticket-with-lines.test.ts`, `src/actions/tickets-edit-lines.test.ts` | ZIG-I36-14 |
 | `client-detail.ts` | getClientDetail, updateClientNotes | 🟡 | ZIG-I36-5 live probe (CL006 on a foreign id) | ZIG-I36-14 |
 | `anotar.ts` | anotarCapture | ✅ | `src/actions/anotar.test.ts` | ZIG-I36-14 |
