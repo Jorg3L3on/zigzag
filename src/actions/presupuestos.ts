@@ -205,6 +205,49 @@ export async function getPresupuestosList(
   }
 }
 
+/** The header of Presupuestos: how many open quotes there are and what they add up to. */
+export type PresupuestosOpenSummary = { count: number; total: number };
+
+/**
+ * Open quotes only (not vencidos, aceptados, cancelados or deleted) of one company,
+ * whatever the list's search or filters say. The total is the sum of stored totals.
+ */
+export async function getPresupuestosOpenSummary(
+  companyId: number | null,
+): Promise<{
+  success: boolean;
+  data?: PresupuestosOpenSummary;
+  error?: string;
+  errorType?: ActionErrorType;
+}> {
+  try {
+    const { companyId: effectiveCompanyId } = await requireTicketRead(
+      companyId ?? undefined,
+    );
+    const todayIso = companyDay(new Date()).iso;
+    const [row] = await db
+      .select({
+        count: count(),
+        total: sql<string | null>`coalesce(sum(${ticket.total}), 0)`,
+      })
+      .from(ticket)
+      .where(
+        and(
+          eq(ticket.company_id, effectiveCompanyId),
+          isNull(ticket.deleted_at),
+          eq(ticket.document_kind, 'presupuesto'),
+          presupuestoStatusCondition('abierto', todayIso),
+        ),
+      );
+    return {
+      success: true,
+      data: { count: Number(row?.count ?? 0), total: Number(row?.total ?? 0) },
+    };
+  } catch (e) {
+    return handleCodedServerActionError('presupuestos.open-summary', 'TC002', e);
+  }
+}
+
 /** A row of the desktop table (ZIG-I29-3): the phone item plus the work and the R folio. */
 export type PresupuestoTableItem = PresupuestoListItem & {
   servicesSummary: string | null;
