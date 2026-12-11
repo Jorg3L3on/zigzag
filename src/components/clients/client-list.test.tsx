@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ClientList } from '@/components/clients/client-list';
+import { ClientCountBadge, ClientCountProvider } from '@/components/clients/client-count';
 import { getClientsList } from '@/actions/clients';
 import { useCompany } from '@/contexts/company-context';
 import { usePermissions } from '@/hooks/use-permissions';
@@ -275,7 +276,7 @@ describe('ClientList', () => {
     });
 
     it('a search with one match reads «1 resultado», never the total', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       arrange({ result: { success: true, data: manyClients(15) } });
       render(<ClientList />);
       await screen.findAllByText('Cliente 01');
@@ -286,7 +287,7 @@ describe('ClientList', () => {
     });
 
     it('a search with several matches reads «N resultados»', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       arrange({ result: { success: true, data: manyClients(15) } });
       render(<ClientList />);
       await screen.findAllByText('Cliente 01');
@@ -295,7 +296,7 @@ describe('ClientList', () => {
     });
 
     it('a search with no match shows the empty state, not a total', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       arrange({ result: { success: true, data: manyClients(3) } });
       render(<ClientList />);
       await screen.findAllByText('Cliente 01');
@@ -488,5 +489,24 @@ describe('ClientList', () => {
       await user.click(screen.getByRole('button', { name: /^Limpiar filtros$/ }));
       expect(await screen.findByRole('table', { name: 'Clientes' })).toBeInTheDocument();
     });
+  });
+});
+
+describe('ClientCountBadge (ZIG-46)', () => {
+  it('shows the company total beside the phone title once loaded', async () => {
+    arrange({ result: { success: true, data: manyClients(3) } });
+    mockMobileViewport();
+    render(
+      <ClientCountProvider>
+        <h2>
+          Clientes
+          <ClientCountBadge />
+        </h2>
+        <ClientList />
+      </ClientCountProvider>,
+    );
+    expect(screen.queryByTestId('clients-phone-count')).toBeNull();
+    const badge = await screen.findByTestId('clients-phone-count');
+    expect(badge).toHaveTextContent('3');
   });
 });
