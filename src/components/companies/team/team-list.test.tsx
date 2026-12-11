@@ -104,6 +104,8 @@ describe('TeamList', () => {
 
     expect(screen.queryByText('Sin verificar')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Sin verificar' })).toBeNull();
+    // Counts come from the loaded lists and do not change with the filter.
+    expect(screen.getAllByTestId('team-counts')[0]).toHaveTextContent('2 activas · 1 desactivada');
     const access = screen.getAllByTestId('team-member-access').map((el) => el.textContent);
     expect(access).toEqual(['Activo', 'Debe cambiar contraseña']);
     expect(screen.queryByText('Beto Baja')).toBeNull();
@@ -314,6 +316,7 @@ describe('TeamList', () => {
       expect(within(desktop).getByTestId('list-footer')).toHaveTextContent('2 de 3 personas');
       expect(within(desktop).queryByRole('navigation', { name: 'Paginación' })).toBeNull();
       expect(within(desktop).getByRole('heading', { level: 2 })).toHaveTextContent('Equipo · 3');
+      expect(within(desktop).getByTestId('team-counts')).toHaveTextContent('2 activas · 1 desactivada');
     });
 
     it('shows the role and access as status pills', async () => {

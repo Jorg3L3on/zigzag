@@ -1,5 +1,6 @@
 'use client';
 
+import { teamCountsLabel } from './team-counts';
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -166,6 +167,9 @@ export const TeamList = () => {
   // Phones and tablets below lg (ZIG-I3-4); from lg TeamDesktop (ZIG-I32-2, ZIG-I33-6).
   const phone = (
     <>
+      <p className="text-sm text-muted-foreground" data-testid="team-counts">
+        {teamCountsLabel(state.data.members.length, state.data.deactivated.length)}
+      </p>
       <div className="flex flex-wrap items-center gap-3">
         <label className="relative min-w-0 flex-1 basis-64">
           <span className="sr-only">Buscar en el equipo</span>

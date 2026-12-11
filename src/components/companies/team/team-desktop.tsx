@@ -1,5 +1,6 @@
 'use client';
 
+import { teamCountsLabel } from './team-counts';
 import * as React from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -152,6 +153,9 @@ export const TeamDesktop = ({
               · <span className="tabular-nums">{everyone.length}</span>
             </span>
           </h2>
+          <p className="mt-1 text-sm text-muted-foreground" data-testid="team-counts">
+            {teamCountsLabel(members.length, deactivated.length)}
+          </p>
           <p className="mt-1 text-sm text-muted-foreground">
             {breakdown ? `${breakdown}. ` : ''}Cada persona entra con su correo y una contraseña
             que tú le das.
