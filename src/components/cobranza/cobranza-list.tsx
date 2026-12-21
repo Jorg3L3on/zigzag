@@ -210,10 +210,8 @@ export const CobranzaList = ({ enabled = true }: CobranzaListProps) => {
     [agingFilter, clientIdFilter, debouncedSearch, rows, sortOrder, statusFilter],
   );
 
-  const summary = React.useMemo(
-    () => summarizeCobranzaRows(filteredRows),
-    [filteredRows],
-  );
+  // Company-wide «Por cobrar»: every finished ticket with saldo, whatever the filters.
+  const summary = React.useMemo(() => summarizeCobranzaRows(rows), [rows]);
 
   const filterChips = [
     {
@@ -275,7 +273,7 @@ export const CobranzaList = ({ enabled = true }: CobranzaListProps) => {
           {summary.count === 1 ? 'ticket con saldo' : 'tickets con saldo'}
         </p>
         <p className="text-sm font-semibold tabular-nums text-amber-800 dark:text-amber-300">
-          Total por cobrar:{' '}
+          Por cobrar:{' '}
           <FormattedCurrency amount={summary.balanceSum} />
         </p>
       </div>

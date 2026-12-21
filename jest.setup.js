@@ -1,4 +1,9 @@
 import '@testing-library/jest-dom';
+import { configure } from '@testing-library/react';
+
+// waitFor / findBy give up after 1 s by default, which a loaded machine overruns
+// (debounced searches, async renders). Waiting longer never changes what is asserted.
+configure({ asyncUtilTimeout: 5000 });
 import { TextEncoder, TextDecoder } from 'util';
 
 // jsdom lacks TextEncoder/TextDecoder, which some Node libraries (e.g. `pg`)

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { ClientCountBadge, ClientCountProvider } from '@/components/clients/client-count';
 import { ClientList } from '@/components/clients/client-list';
 import { ClientsCsvImport } from '@/components/clients/clients-csv-import';
 import { DesktopSwitch } from '@/components/desktop-switch';
@@ -36,7 +37,9 @@ export default async function ClientsPage() {
 
       <TripledDashboardShell>
         {/* From lg no card: the list draws its own title row with the count (ZIG-I33 §1). */}
+        <ClientCountProvider>
         <TripledResourceCard
+          titleAdornment={<ClientCountBadge />}
           desktop="title"
           headerClassName="lg:hidden"
           title="Clientes"
@@ -86,6 +89,7 @@ export default async function ClientsPage() {
             }
           />
         </TripledResourceCard>
+        </ClientCountProvider>
       </TripledDashboardShell>
     </>
   );

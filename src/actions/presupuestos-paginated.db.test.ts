@@ -31,7 +31,7 @@ jest.mock('@/lib/company-production-guard', () => ({
   CompanyProductionBlockedError: class CompanyProductionBlockedError extends Error {},
 }));
 
-import { getPresupuestosPaginated } from '@/actions/presupuestos';
+import { getPresupuestosOpenSummary, getPresupuestosPaginated } from '@/actions/presupuestos';
 import { db } from '@/lib/db';
 import { companyDay } from '@/lib/company-day';
 import { getPresupuestoStatus } from '@/lib/ticket-document-kind';
@@ -158,5 +158,32 @@ describeDb('getPresupuestosPaginated (real Postgres; needs PRESUPUESTOS_DB_TEST=
     expect(byName.data!.counts).toMatchObject({ all: 2, abierto: 1, vencido: 1 });
     const byFolio = await getPresupuestosPaginated({ companyId, view: 'todos', search: 'p4' });
     expect(byFolio.data!.items.map((i) => i.folio)).toEqual(['P-0004']);
+  });
+
+  it('sums only the open quotes of the company (no vencidos, aceptados, cancelados, other company)', async () => {
+    const result = await getPresupuestosOpenSummary(companyId);
+    expect(result).toEqual({ success: true, data: { count: 3, total: 3000 } });
+    mockContext.current = { userId: '0', companyId: otherCompanyId, companyIsSystem: false };
+    const other = await getPresupuestosOpenSummary(otherCompanyId);
+    mockContext.current = { userId: '0', companyId, companyIsSystem: false };
+    expect(other.data).toEqual({ count: 1, total: 1000 });
+  });
+
+  it('leaves a deleted quote out of the open summary', async () => {
+    const [row] = await db
+      .insert(ticket)
+      .values({
+        company_id: companyId,
+        document_kind: 'presupuesto',
+        client_name: 'Borrado',
+        ticket_date: companyMidnight(today, -1),
+        total: 777,
+        finished: false,
+        deleted_at: new Date(),
+      })
+      .returning({ id: ticket.id });
+    const result = await getPresupuestosOpenSummary(companyId);
+    await db.delete(ticket).where(eq(ticket.id, row.id));
+    expect(result.data).toEqual({ count: 3, total: 3000 });
   });
 });

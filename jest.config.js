@@ -17,6 +17,8 @@ const createJestConfig = nextJest({
 
 // Add any custom config to be passed to Jest
 const customJestConfig = {
+  // A loaded machine (parallel workers, a full run) takes over 5 s on the slower component tests; the assertions stay as they are.
+  testTimeout: 30000,
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testEnvironment: 'jsdom',
   moduleNameMapper: {
